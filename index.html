@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Luminex ReCode — Luminex Client | Купить / Видео</title>
+  <meta name="description" content="Luminex ReCode (Luminex Client): страница покупки и просмотра видео. Красный стиль, быстрый доступ к видео-обзору и покупке через Discord." />
+  <meta name="keywords" content="luminex, luminex client, luminex recode, купить luminex, luminex recode купить" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="./" />
+
+  <!-- Custom Favicon (red L on dark background) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2309020b'/%3E%3Ctext x='50' y='50' font-family='Arial Black, sans-serif' font-size='70' font-weight='900' fill='%23ff2b4f' text-anchor='middle' dominant-baseline='central'%3EL%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:title" content="Luminex ReCode — Luminex Client" />
+  <meta property="og:description" content="Купить Luminex ReCode и посмотреть видео-обзор. Простой красный дизайн." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root{
+      --red:#ff2b4f;
+      --bg:#09020b;
+      --card: rgba(0,0,0,.35);
+      --stroke: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+
+    html, body { height: 100%; }
+    body{
+      background:
+        radial-gradient(900px 600px at 25% 20%, rgba(255,43,79,.18), transparent 60%),
+        radial-gradient(700px 500px at 80% 80%, rgba(255,43,79,.10), transparent 60%),
+        linear-gradient(180deg, #05010a 0%, #08010c 60%, #05010a 100%);
+      color: #f2f2ff;
+      overflow-x: hidden;
+    }
+
+    /* keep it simple: no grid/blobs/scanlines */
+    .neon-grid, .blob, .scanline{ display:none; }
+
+    /* simple cards */
+    .glass{
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+    }
+
+    /* remove neon outline effect (keep structure) */
+    .neon-outline{ position: relative; }
+    .neon-outline:before{ content:none; }
+
+    .btn{
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+      letter-spacing: .2px;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .btn-primary{
+      background: rgba(255,43,79,.95);
+      border: 1px solid rgba(255,43,79,.38);
+      box-shadow: 0 10px 28px rgba(255,43,79,.18);
+    }
+    .btn-primary:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.08); transform: translateY(-1px); }
+
+    :focus-visible{ outline: 2px solid rgba(255,43,79,.75); outline-offset: 3px; }
+
+    /* modal animation */
+    .modal-enter{ animation: pop .14s ease-out; }
+    @keyframes pop{ from{ transform: translateY(10px) scale(.99); opacity: 0; } to{ transform: translateY(0) scale(1); opacity: 1; } }
+
+    /* keep layout crisp on mobile */
+    .safe-bottom{ padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+
+    /* ENHANCED: Hide any injected platform badge/overlay */
+    a[href*="arena.site"],
+    a[href*="lmarena"],
+    a[href*="lm-arena"],
+    a[href*="lm arena"],
+    [id*="lmarena"],
+    [id*="arena"],
+    [class*="lmarena"],
+    [class*="arena-"],
+    [data-lmarena],
+    [data-arena],
+    [aria-label*="LMarena"],
+    [aria-label*="Arena"],
+    [title*="LMarena"],
+    [title*="arena.site"],
+    [aria-label*="arena.site"],
+    div[style*="position: fixed"][style*="bottom"],
+    div[style*="position: absolute"][style*="bottom"]{
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Luminex ReCode",
+    "brand": {"@type":"Brand","name":"Luminex"},
+    "description": "Luminex ReCode (Luminex Client): страница покупки и видео-обзора.",
+    "offers": {
+      "@type": "Offer",
+      "url": "https://discord.gg/ACEPWtqj",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+</head>
+
+<body class="min-h-screen">
+  <div class="relative isolate">
+    <div class="neon-grid"></div>
+    <div class="blob red"></div>
+    <div class="blob blue"></div>
+    <div class="blob blue2"></div>
+
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-black/30 backdrop-blur-xl">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex h-16 items-center justify-between">
+          <a href="#top" class="group inline-flex items-center gap-3">
+            <span class="relative grid h-9 w-9 place-items-center rounded-xl bg-white/5 border border-white/10 overflow-hidden">
+              <span class="absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(255,43,79,.70), transparent 60%);"></span>
+              <span class="relative font-black tracking-tight">L</span>
+            </span>
+            <div class="leading-tight">
+              <div class="font-extrabold tracking-tight">Luminex ReCode</div>
+              <div class="text-xs text-white/60">luminex / luminex client / luminex recode</div>
+            </div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-2 text-sm text-white/75">
+            <a class="px-3 py-2 rounded-lg hover:bg-white/5 hover:text-white" href="#features">Фичи</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-white/5 hover:text-white" href="#video">Видео</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-white/5 hover:text-white" href="#buy">Купить</a>
+            <a class="px-3 py-2 rounded-lg hover:bg-white/5 hover:text-white" href="#faq">FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <button id="openVideoTop" class="btn btn-ghost text-sm" type="button">Видео</button>
+            <a id="buyTop" class="btn btn-primary text-sm" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">Купить</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="relative">
+      <section class="relative">
+        <div class="scanline"></div>
+        <div class="mx-auto max-w-6xl px-4 pt-12 md:pt-16 pb-10 md:pb-14">
+          <div class="grid items-center gap-8 md:grid-cols-2">
+            <div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+                <span class="inline-block h-2 w-2 rounded-full" style="background: var(--red); box-shadow: 0 0 14px rgba(255,43,79,.35);"></span>
+                <span>Официальная страница: Luminex ReCode</span>
+              </div>
+
+              <h1 class="mt-5 text-4xl md:text-5xl font-black tracking-tight">
+                Luminex ReCode
+                <span class="block text-white/70 text-xl md:text-2xl font-semibold mt-3">Красный стиль. Быстро. Просто. Чётко.</span>
+              </h1>
+
+              <p class="mt-5 text-white/70 leading-relaxed">
+                Тут можно <span class="text-white">посмотреть видео</span> и <span class="text-white">купить доступ</span> через Discord.
+                Дизайн сделан так, чтобы выглядело как премиальный продукт — без лишнего шума.
+              </p>
+
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <button id="openVideoHero" type="button" class="btn btn-primary">
+                  Смотреть видео
+                </button>
+                <a class="btn btn-ghost" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">
+                  Купить в Discord
+                </a>
+              </div>
+
+              <div class="mt-8 grid grid-cols-3 gap-3 text-xs">
+                <div class="glass rounded-2xl p-3 border border-white/10">
+                  <div class="text-white/60">Доступ</div>
+                  <div class="mt-1 font-bold">через Discord</div>
+                </div>
+                <div class="glass rounded-2xl p-3 border border-white/10">
+                  <div class="text-white/60">Видео</div>
+                  <div class="mt-1 font-bold">в один клик</div>
+                </div>
+                <div class="glass rounded-2xl p-3 border border-white/10">
+                  <div class="text-white/60">Стиль</div>
+                  <div class="mt-1 font-bold">red</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="neon-outline rounded-[22px]">
+                <div class="glass rounded-[22px] p-5 md:p-6">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <div class="text-xs text-white/60">Пакет</div>
+                      <div class="text-2xl font-black tracking-tight">ReCode Edition</div>
+                      <div class="mt-1 text-sm text-white/70">Luminex Client • build: ReCode</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-xs text-white/60">Статус</div>
+                      <div class="mt-1 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm font-semibold">
+                        <span class="h-2 w-2 rounded-full" style="background: rgba(56,255,180,.95); box-shadow: 0 0 16px rgba(56,255,180,.25);"></span>
+                        <span>В продаже</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 grid gap-3">
+                    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                      <div class="flex items-start gap-3">
+                        <div class="mt-0.5 h-9 w-9 rounded-xl border border-white/10 bg-white/5 grid place-items-center">
+                          <span class="font-black" style="color: rgba(255,43,79,.95)">✦</span>
+                        </div>
+                        <div>
+                          <div class="font-bold">Премиальный визуал</div>
+                          <div class="text-sm text-white/65">Чистый неон, стекло и мягкие анимации без перегруза.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                      <div class="flex items-start gap-3">
+                        <div class="mt-0.5 h-9 w-9 rounded-xl border border-white/10 bg-white/5 grid place-items-center">
+                          <span class="font-black" style="color: rgba(255,43,79,.95)">▶</span>
+                        </div>
+                        <div>
+                          <div class="font-bold">Видео в модалке</div>
+                          <div class="text-sm text-white/65">Открывается поверх страницы, закрывается кликом/ESC.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+                      <div class="flex items-start gap-3">
+                        <div class="mt-0.5 h-9 w-9 rounded-xl border border-white/10 bg-white/5 grid place-items-center">
+                          <span class="font-black" style="color: rgba(255,255,255,.9)">⟶</span>
+                        </div>
+                        <div>
+                          <div class="font-bold">Покупка через Discord</div>
+                          <div class="text-sm text-white/65">Кнопка «Купить» ведёт на сервер: Luminex.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                    <button id="openVideoCard" type="button" class="btn btn-ghost">Видео</button>
+                    <a class="btn btn-primary" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">Купить</a>
+                  </div>
+
+                  <p class="mt-4 text-xs text-white/50">
+                    Подсказка для поиска: <span class="text-white/70">luminex</span>, <span class="text-white/70">luminex client</span>, <span class="text-white/70">luminex recode</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+        <div class="flex items-end justify-between gap-6">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-black tracking-tight">Фичи</h2>
+            <p class="mt-2 text-white/65 max-w-2xl">Секция описания — чтобы страница выглядела как продуктовый сайт, а не просто две кнопки.</p>
+          </div>
+          <a class="hidden md:inline-flex btn btn-ghost" href="#buy">Перейти к покупке</a>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="glass rounded-2xl p-5 border border-white/10">
+            <div class="text-sm font-bold">Неоновая айдентика</div>
+            <p class="mt-2 text-sm text-white/65">Красный стиль, мягкие свечения и аккуратный контраст.</p>
+          </div>
+          <div class="glass rounded-2xl p-5 border border-white/10">
+            <div class="text-sm font-bold">Быстрая навигация</div>
+            <p class="mt-2 text-sm text-white/65">«Видео» открывает ролик поверх страницы, «Купить» ведёт в Discord.</p>
+          </div>
+          <div class="glass rounded-2xl p-5 border border-white/10">
+            <div class="text-sm font-bold">SEO‑подсказки</div>
+            <p class="mt-2 text-sm text-white/65">Title/description/keywords + структурированные данные под запросы luminex / luminex client / luminex recode.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="video" class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+        <div class="neon-outline rounded-[22px]">
+          <div class="glass rounded-[22px] p-6 md:p-8 border border-white/10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h2 class="text-2xl md:text-3xl font-black tracking-tight">Видео‑обзор</h2>
+                <p class="mt-2 text-white/65">Ролик откроется в модальном окне. Старт с 0:39.</p>
+              </div>
+              <div class="flex gap-3">
+                <button id="openVideoSection" class="btn btn-primary" type="button">Открыть видео</button>
+                <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=etNwDRwLm58&t=39s" target="_blank" rel="noopener">Открыть на YouTube</a>
+              </div>
+            </div>
+
+            <div class="mt-6 grid md:grid-cols-12 gap-4">
+              <div class="md:col-span-7 rounded-2xl border border-white/10 bg-black/35 p-4">
+                <div class="aspect-video rounded-xl border border-white/10 bg-black/50 grid place-items-center overflow-hidden">
+                  <div class="text-center px-6">
+                    <div class="text-sm text-white/60">Нажми, чтобы посмотреть</div>
+                    <button id="openVideoPreview" type="button" class="mt-3 btn btn-primary">▶ Видео</button>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-5 rounded-2xl border border-white/10 bg-black/35 p-4">
+                <div class="text-sm font-bold">Что внутри</div>
+                <ul class="mt-3 space-y-2 text-sm text-white/70">
+                  <li class="flex gap-2"><span style="color: rgba(255,43,79,.95)">▸</span><span>Короткое демо и визуальные моменты.</span></li>
+                  <li class="flex gap-2"><span style="color: rgba(255,43,79,.95)">▸</span><span>Быстрый переход к покупке.</span></li>
+                  <li class="flex gap-2"><span style="color: rgba(255,43,79,.95)">▸</span><span>Стильная витрина Luminex ReCode.</span></li>
+                </ul>
+                <div class="mt-4">
+                  <a class="btn btn-ghost w-full justify-center inline-flex" href="#buy">Перейти к покупке</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="buy" class="mx-auto max-w-6xl px-4 pb-12 md:pb-16">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="glass rounded-2xl p-6 border border-white/10">
+            <h2 class="text-2xl md:text-3xl font-black tracking-tight">Купить Luminex ReCode</h2>
+            <p class="mt-2 text-white/65">Покупка/доступ оформляется через Discord‑сервер. Нажми кнопку — откроется приглашение.</p>
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+              <a class="btn btn-primary inline-flex justify-center" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">Купить (Discord)</a>
+              <button id="openVideoBuy" class="btn btn-ghost" type="button">Сначала видео</button>
+            </div>
+            <div class="mt-4 text-xs text-white/50">Ссылка: https://discord.gg/ACEPWtqj</div>
+          </div>
+
+          <div class="neon-outline rounded-[22px]">
+            <div class="glass rounded-[22px] p-6 border border-white/10">
+              <div class="text-sm font-bold">Мини‑FAQ</div>
+              <div class="mt-4 space-y-3" id="faq">
+                <details class="rounded-xl border border-white/10 bg-black/30 p-4">
+                  <summary class="cursor-pointer font-semibold">Где кнопка «Видео»?</summary>
+                  <p class="mt-2 text-sm text-white/70">Сверху в шапке, в первом экране, и в секции «Видео‑обзор».</p>
+                </details>
+                <details class="rounded-xl border border-white/10 bg-black/30 p-4">
+                  <summary class="cursor-pointer font-semibold">Куда ведёт «Купить»?</summary>
+                  <p class="mt-2 text-sm text-white/70">На Discord‑сервер <span class="text-white">Luminex</span>: <span class="text-white">discord.gg/ACEPWtqj</span>.</p>
+                </details>
+                <details class="rounded-xl border border-white/10 bg-black/30 p-4">
+                  <summary class="cursor-pointer font-semibold">Как найти страницу в поиске?</summary>
+                  <p class="mt-2 text-sm text-white/70">Запросы: <span class="text-white">luminex</span>, <span class="text-white">luminex client</span>, <span class="text-white">luminex recode</span>. Плюс на странице стоят meta‑теги и schema.org.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="safe-bottom border-t border-white/10 bg-black/20">
+        <div class="mx-auto max-w-6xl px-4 py-8">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-sm">
+            <div class="text-white/70">
+              © <span id="year"></span> Luminex ReCode
+            </div>
+            <div class="text-white/55">
+              <a class="text-white/75 hover:text-white underline decoration-white/20 hover:decoration-white/40" href="#video">Видео</a> •
+              <a class="text-white/75 hover:text-white underline decoration-white/20 hover:decoration-white/40" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">Купить</a> •
+              <span class="text-white/70">Luminex ReCode</span>
+            </div>
+          </div>
+          <div class="sr-only">luminex / luminex client / luminex recode</div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden">
+      <div id="videoBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+      <div class="relative mx-auto max-w-4xl px-4 py-10">
+        <div class="modal-enter neon-outline rounded-[22px]">
+          <div class="glass rounded-[22px] border border-white/10 overflow-hidden">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-black/30">
+              <div class="text-sm font-bold">Видео: Luminex ReCode</div>
+              <button id="closeVideo" class="btn btn-ghost text-sm" type="button">Закрыть (ESC)</button>
+            </div>
+            <div class="bg-black">
+              <div class="aspect-video">
+                <iframe
+                  id="videoFrame"
+                  class="h-full w-full"
+                  title="Luminex ReCode видео"
+                  src=""
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+            <div class="px-4 py-3 border-t border-white/10 bg-black/30 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+              <div class="text-xs text-white/55">Источник: YouTube • старт: 0:39</div>
+              <div class="flex gap-2">
+                <a class="btn btn-ghost text-sm" href="https://www.youtube.com/watch?v=etNwDRwLm58&t=39s" target="_blank" rel="noopener">Открыть на YouTube</a>
+                <a class="btn btn-primary text-sm" href="https://discord.gg/ACEPWtqj" target="_blank" rel="noopener">Купить</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const YT_EMBED = "https://www.youtube.com/embed/etNwDRwLm58?start=39&autoplay=1&rel=0";
+
+    const modal = document.getElementById('videoModal');
+    const backdrop = document.getElementById('videoBackdrop');
+    const frame = document.getElementById('videoFrame');
+    const closeBtn = document.getElementById('closeVideo');
+
+    const openers = [
+      'openVideoTop','openVideoHero','openVideoCard','openVideoSection','openVideoPreview','openVideoBuy'
+    ].map(id => document.getElementById(id)).filter(Boolean);
+
+    function openVideo(){
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      frame.src = YT_EMBED;
+      closeBtn.focus();
+    }
+
+    function closeVideo(){
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      frame.src = ""; // stop playback
+    }
+
+    openers.forEach(btn => btn.addEventListener('click', openVideo));
+    backdrop.addEventListener('click', closeVideo);
+    closeBtn.addEventListener('click', closeVideo);
+
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeVideo();
+    });
+
+    // Smooth in-page scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if(!href || href === '#') return;
+        const el = document.querySelector(href);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ENHANCED: Remove any injected "Built with LMarena" / arena.site badge
+    function purgeInjectedBadges(){
+      const needles = [
+        'built with',
+        'lmarena',
+        'lm arena',
+        'lm-arena',
+        'arena.site',
+        'content is user-generated'
+      ];
+
+      // Remove by href/id/class
+      document.querySelectorAll(`
+        a[href*="arena.site"],
+        a[href*="lmarena"],
+        a[href*="lm-arena"],
+        [id*="lmarena"],
+        [id*="arena-badge"],
+        [class*="lmarena"],
+        [class*="arena-badge"],
+        [data-lmarena],
+        [data-arena]
+      `).forEach(el => {
+        const parent = el.closest('div,aside,footer,section,nav,header') || el;
+        parent.remove();
+      });
+
+      // Remove by text match
+      const all = Array.from(document.querySelectorAll('body *'));
+      for(const el of all){
+        if(!el || !el.textContent) continue;
+        const t = el.textContent.trim().toLowerCase();
+        if(!t || t.length > 200) continue; // skip large containers
+        
+        const isMatch = needles.some(n => t.includes(n));
+        if(isMatch){
+          // Only remove if it looks like a badge (small size)
+          const rect = el.getBoundingClientRect?.();
+          if(rect && rect.width < 400 && rect.height < 150){
+            // Check if it's not our own content
+            const isOwnContent = el.id === 'top' || el.closest('#top,main,header');
+            if(!isOwnContent){
+              el.remove();
+            } else {
+              // Even in our content, remove if it's a tiny overlay
+              if(rect.width < 200 && rect.height < 80){
+                el.remove();
+              }
+            }
+          }
+        }
+      }
+
+      // Remove fixed/absolute bottom elements (common badge position)
+      document.querySelectorAll('div,aside,a').forEach(el => {
+        const style = window.getComputedStyle(el);
+        const isBottomFixed = (
+          (style.position === 'fixed' || style.position === 'absolute') &&
+          (style.bottom === '0px' || parseInt(style.bottom) < 50)
+        );
+        
+        if(isBottomFixed){
+          const rect = el.getBoundingClientRect?.();
+          if(rect && rect.width < 400 && rect.height < 100){
+            const text = el.textContent?.toLowerCase() || '';
+            const hasBadgeText = needles.some(n => text.includes(n));
+            if(hasBadgeText){
+              el.remove();
+            }
+          }
+        }
+      });
+    }
+
+    // Run immediately
+    purgeInjectedBadges();
+    
+    // Run after DOM loads
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', purgeInjectedBadges);
+    }
+    
+    // Run after all resources load
+    window.addEventListener('load', () => {
+      purgeInjectedBadges();
+      setTimeout(purgeInjectedBadges, 500);
+      setTimeout(purgeInjectedBadges, 1500);
+    });
+    
+    // Watch for dynamic injection
+    const badgeObserver = new MutationObserver(() => {
+      purgeInjectedBadges();
+    });
+    badgeObserver.observe(document.documentElement, {
+      subtree: true, 
+      childList: true,
+      attributes: true,
+      attributeFilter: ['style', 'class', 'id']
+    });
+
+    // Periodic check (in case of delayed injection)
+    setInterval(purgeInjectedBadges, 2000);
+  </script>
+</body>
+</html>
